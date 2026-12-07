@@ -201,164 +201,106 @@
     <div id="app-shell" class="w-full max-w-[1400px] mx-auto flex flex-col h-[calc(100vh-1rem)] sm:h-[calc(100vh-1.5rem)] border-2 border-[#485238] bg-[#14170f] shadow-2xl rounded-sm overflow-hidden">
 
         <!-- 1) TOPO: SALA VERDE-LIMA (#c5d17a) COM GRELHA LCD 3PX, MÓVEIS SVG E AVATAR -->
-        <header id="pixel-room" class="lcd-room w-full h-44 sm:h-52 md:h-56 shrink-0 border-b-2 border-[#2c3319]" title="Clica no chão para caminhar pela sala!">
-            
-            <!-- Indicador de Sala / Coordenadas no canto superior esquerdo -->
-            <div class="absolute top-2 left-2 z-20 bg-[#252b14]/85 text-[#dce69c] px-2 py-0.5 text-xs sm:text-sm font-tiny border border-[#495428] rounded-sm pointer-events-none flex items-center gap-2">
-                <span class="inline-block w-2 h-2 bg-[#9ae63c] animate-pulse"></span>
-                <span id="room-title-badge">#geral — LOUNGE LCD</span>
-                <span id="coords-badge" class="text-[#a5b378] hidden sm:inline">[X:50% Y:72%]</span>
-            </div>
+            <header id="house-wrapper" style="height: 180px; background-color: #c5d17a; border-bottom: 4px solid #8c2323; position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; flex-shrink: 0; box-shadow: inset 0 18px 28px rgba(0,0,0,0.35), inset 14px 0 20px rgba(0,0,0,0.2), inset -14px 0 20px rgba(0,0,0,0.2);">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; z-index: 10; gap: 8px;">
+        <button id="btn-prev-channel" class="font-tiny text-2xl text-[#6d2d52] hover:text-[#b8332a] cursor-pointer">&lt;</button>
+        <div style="flex: 1; overflow: hidden; white-space: nowrap;">
+          <div class="marquee-text font-tiny text-2xl text-[#6d2d52]" id="room-title-badge">
+            #almada <span class="text-base text-[#2b2b26] ml-3">you:portugal\almada\rui_pita</span>
+          </div>
+        </div>
+        <button id="toggle-customizer-btn" class="bg-[#252b14] text-[#dce69c] px-2 py-0.5 text-xs font-tiny border border-[#657536] cursor-pointer">🎨 AVATAR</button>
+        <button id="btn-next-channel" class="font-tiny text-2xl text-[#6d2d52] hover:text-[#b8332a] cursor-pointer">&gt;</button>
+      </div>
 
-            <!-- Botão rápido para abrir/fechar personalizador de avatar -->
-            <button id="toggle-customizer-btn" class="absolute top-2 right-2 z-20 bg-[#252b14] hover:bg-[#37401e] text-[#dce69c] px-2.5 py-1 text-xs sm:text-sm font-tiny border border-[#657536] rounded-sm shadow cursor-pointer flex items-center gap-1.5">
-                <span>🎨</span>
-                <span>AVATAR</span>
-            </button>
+      <div id="house-stage" style="flex: 1; position: relative; width: 100%; cursor: pointer; overflow: hidden;" title="Clica para mover o YOU pela sala">
+        <!-- Os teus móveis originais -->
+        <svg id="house-furniture" style="position: absolute; bottom: 0; left: 24%; width: 280px; height: 135px; pointer-events: none;" viewBox="0 0 280 135" shape-rendering="crispEdges">
+          <rect x="10" y="96" width="38" height="6" fill="#6b4423"/>
+          <rect x="26" y="102" width="6" height="27" fill="#6b4423"/>
+          <rect x="14" y="129" width="30" height="6" fill="#4a2e16"/>
+          <rect x="18" y="76" width="14" height="20" fill="#3a66d6"/>
+          <rect x="28" y="76" width="6" height="20" fill="#7aa2f7"/>
+          <rect x="104" y="25" width="62" height="110" fill="#1a6f5f"/>
+          <rect x="110" y="31" width="50" height="104" fill="#592e46"/>
+          <rect x="110" y="31" width="50" height="5" fill="#3d1e30"/>
+          <rect x="118" y="75" width="6" height="14" fill="#c0c5ce"/>
+          <rect x="118" y="89" width="6" height="6" fill="#2b2d30"/>
+          <rect x="188" y="38" width="40" height="46" fill="#1a6f5f"/>
+          <rect x="188" y="38" width="40" height="40" fill="#5c6b73"/>
+          <rect x="194" y="44" width="12" height="28" fill="#ffffff"/>
+          <rect x="210" y="44" width="12" height="28" fill="#ffffff"/>
+          <rect x="200" y="50" width="6" height="6" fill="#181c14"/>
+          <rect x="203" y="56" width="3" height="8" fill="#181c14"/>
+        </svg>
 
-            <!-- Parede de Fundo Pixel Art (Rodapé e Janela LCD) -->
-            <div class="absolute inset-x-0 top-0 h-16 sm:h-20 bg-[#b3bf67]/60 border-b-2 border-[#8c9945] pointer-events-none">
-                <!-- Janela Retro Pixel Art -->
-                <svg class="absolute left-6 sm:left-14 top-2 w-24 h-12 sm:w-32 sm:h-14 opacity-85" viewBox="0 0 64 28" shape-rendering="crispEdges">
-                    <rect x="0" y="0" width="64" height="28" fill="#5e692c"/>
-                    <rect x="2" y="2" width="28" height="24" fill="#d9e695"/>
-                    <rect x="34" y="2" width="28" height="24" fill="#d9e695"/>
-                    <!-- Nuvens pixeladas -->
-                    <rect x="6" y="7" width="10" height="3" fill="#eff5ce"/>
-                    <rect x="8" y="5" width="6" height="2" fill="#eff5ce"/>
-                    <rect x="42" y="10" width="12" height="3" fill="#eff5ce"/>
-                    <rect x="45" y="8" width="6" height="2" fill="#eff5ce"/>
-                    <!-- Parapeito -->
-                    <rect x="0" y="26" width="64" height="2" fill="#3f471c"/>
-                </svg>
+        <!-- O teu YOU original (3 poses) -->
+        
+          <div id="avatar-speech-bubble" class="room-bubble hidden font-vt">Olá!</div>
+          <svg id="you-avatar" style="width: 65px; height: 80px; display: block;" viewBox="-4 0 26 32" shape-rendering="crispEdges">
+            <style>
+              #you-avatar .st0 { fill: #763737; }
+              #you-avatar .st1 { fill: #dcc007; }
+              #you-avatar .st2 { fill: #b06a1c; }
+              #you-avatar .st3 { fill: #a64600; }
+              #you-avatar .st4 { fill: #cc9e6b; }
+              #you-avatar .st5 { fill: #6f7745; }
+              #you-avatar .st6 { fill: #1a1b16; }
+              #you-avatar .st7 { fill: #fdc9b5; }
+              #you-avatar .st8 { fill: #ff9b80; }
+              #you-avatar .st9 { fill: #1a6f5f; }
+              #you-avatar .st10 { fill: #cf4d11; }
+              #you-avatar .st11 { fill: #e8ebe2; }
+              #you-avatar .st12 { fill: #2b473a; }
+              #you-avatar .st13 { fill: #de855c; }
+              #you-avatar .st14 { fill: #fefefe; }
+            </style>
+            <rect class="st7" x="4" y="4" width="12" height="12"/>
+            <rect class="st6" x="6" y="8" width="2" height="2"/>
+            <rect class="st6" x="14" y="8" width="2" height="2"/>
+            <rect class="st13" x="10" y="10" width="2" height="2"/>
+            <rect class="st8" x="4" y="10" width="2" height="2"/>
+            <rect class="st2" x="16" y="4" width="2" height="12"/>
+            <rect class="st2" x="4" y="2" width="12" height="2"/>
+            <rect class="st4" x="4" width="12" height="2"/>
+            <rect class="st3" x="2" y="2" width="2" height="14"/>
+            <rect class="st0" y="6" width="2" height="10"/>
+            <rect class="st7" y="10" width="2" height="2"/>
+            <rect class="st7" x="16" y="10" width="2" height="2"/>
+            <rect class="st8" x="6" y="10" width="2" height="2"/>
+            <rect class="st8" x="14" y="10" width="2" height="2"/>
+            <rect class="st4" x="2" width="2" height="2"/>
+            <rect class="st0" y="2" width="2" height="4"/>
+            <rect class="st9" x="2" y="16" width="14" height="8"/>
+            <rect class="st7" x="4" y="16" width="10" height="2"/>
+            <rect class="st9" x="4" y="16" width="2" height="4"/>
+            <rect class="st7" x="8" y="18" width="4" height="2"/>
+            <rect class="st12" x="2" y="16" width="4" height="2"/>
+            <rect class="st12" x="6" y="18" width="2" height="2"/>
+            <rect class="st11" x="8" y="18" width="4" height="2"/>
+            <rect class="st6" x="2" y="24" width="14" height="2"/>
+            <rect class="st13" x="6" y="16" width="8" height="2"/>
+            <rect class="st11" x="10" y="20" width="2" height="2"/>
+            <rect class="st9" x="16" y="18" width="2" height="4"/>
+            <rect class="st9" y="18" width="2" height="4"/>
+            <rect class="st7" x="16" y="22" width="2" height="2"/>
+            <rect class="st7" y="22" width="2" height="2"/>
+            <rect class="st1" x="10" y="24" width="2" height="2"/>
+            <rect class="st5" x="2" y="26" width="14" height="2"/>
+            <rect class="st5" x="2" y="28" width="4" height="2"/>
+            <rect class="st5" x="12" y="28" width="4" height="2"/>
+            <rect class="st6" x="2" y="30" width="6" height="2"/>
+            <rect class="st6" x="12" y="30" width="6" height="2"/>
+            <rect class="st14" x="8" y="12" width="4" height="2"/>
+            <rect class="st10" x="8" y="14" width="4" height="2"/>
+          </svg>
+        </div>
+      </div>
 
-                <!-- Quadro Pixel Art na parede -->
-                <svg class="absolute right-24 sm:right-40 top-3 w-12 h-10 opacity-85" viewBox="0 0 24 20" shape-rendering="crispEdges">
-                    <rect x="0" y="0" width="24" height="20" fill="#3f471c"/>
-                    <rect x="2" y="2" width="20" height="16" fill="#dce69c"/>
-                    <rect x="5" y="11" width="4" height="5" fill="#738038"/>
-                    <rect x="9" y="8" width="5" height="8" fill="#586328"/>
-                    <rect x="14" y="10" width="5" height="6" fill="#738038"/>
-                    <rect x="15" y="4" width="3" height="3" fill="#cc1242"/>
-                </svg>
-            </div>
+      <!-- Grelha LCD 3px por cima da sala -->
+      <div style="position: absolute; inset: 0; pointer-events: none; z-index: 20; background-image: linear-gradient(to right, rgba(0,0,0,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.13) 1px, transparent 1px); background-size: 3px 3px;"></div>
+    </header>
 
-            <!-- MÓVEIS EM SVG PIXEL ART -->
-            <!-- 1. Sofá Retro Pixel Art (Esquerda) -->
-            <svg class="absolute left-4 sm:left-10 bottom-4 sm:bottom-6 w-28 sm:w-36 h-16 sm:h-20 pointer-events-none z-10" viewBox="0 0 72 40" shape-rendering="crispEdges">
-                <!-- Sombra no chão -->
-                <rect x="4" y="36" width="64" height="4" fill="rgba(45,55,20,0.28)"/>
-                <!-- Encosto -->
-                <rect x="6" y="6" width="60" height="16" fill="#556127"/>
-                <rect x="8" y="8" width="56" height="12" fill="#728236"/>
-                <!-- Almofadas encosto -->
-                <rect x="10" y="9" width="25" height="10" fill="#849640"/>
-                <rect x="37" y="9" width="25" height="10" fill="#849640"/>
-                <!-- Assento -->
-                <rect x="6" y="20" width="60" height="10" fill="#63702e"/>
-                <rect x="10" y="21" width="25" height="7" fill="#8fa346"/>
-                <rect x="37" y="21" width="25" height="7" fill="#8fa346"/>
-                <!-- Braços laterais -->
-                <rect x="2" y="14" width="8" height="18" fill="#46501f"/>
-                <rect x="3" y="15" width="6" height="15" fill="#687830"/>
-                <rect x="62" y="14" width="8" height="18" fill="#46501f"/>
-                <rect x="63" y="15" width="6" height="15" fill="#687830"/>
-                <!-- Pés -->
-                <rect x="6" y="32" width="4" height="5" fill="#2b3312"/>
-                <rect x="62" y="32" width="4" height="5" fill="#2b3312"/>
-            </svg>
-
-            <!-- 2. Mesa de Centro Pixel Art com Caneca (Centro-Esquerda) -->
-            <svg class="absolute left-36 sm:left-52 bottom-3 sm:bottom-5 w-16 sm:w-20 h-11 sm:h-14 pointer-events-none z-10" viewBox="0 0 40 28" shape-rendering="crispEdges">
-                <rect x="3" y="24" width="34" height="3" fill="rgba(45,55,20,0.28)"/>
-                <!-- Tampo -->
-                <rect x="2" y="10" width="36" height="5" fill="#4a5421"/>
-                <rect x="4" y="11" width="32" height="2" fill="#798739"/>
-                <!-- Pernas -->
-                <rect x="5" y="15" width="3" height="10" fill="#353d16"/>
-                <rect x="32" y="15" width="3" height="10" fill="#353d16"/>
-                <!-- Caneca Pixel -->
-                <rect x="14" y="5" width="5" height="5" fill="#cc1242"/>
-                <rect x="19" y="6" width="2" height="3" fill="#cc1242"/>
-                <!-- Vapor -->
-                <rect x="15" y="2" width="1" height="2" fill="#f2f7d7"/>
-                <rect x="17" y="1" width="1" height="2" fill="#f2f7d7"/>
-            </svg>
-
-            <!-- 3. Planta em Vaso Pixel Art (Centro-Direita) -->
-            <svg class="absolute right-32 sm:right-48 bottom-7 sm:bottom-9 w-12 sm:w-14 h-16 sm:h-20 pointer-events-none z-10" viewBox="0 0 28 40" shape-rendering="crispEdges">
-                <rect x="6" y="36" width="16" height="3" fill="rgba(45,55,20,0.28)"/>
-                <!-- Vaso -->
-                <rect x="8" y="24" width="12" height="13" fill="#8c3b2b"/>
-                <rect x="7" y="22" width="14" height="3" fill="#a84936"/>
-                <!-- Folhas pixel -->
-                <rect x="12" y="10" width="4" height="12" fill="#4d6924"/>
-                <rect x="6" y="12" width="6" height="4" fill="#658732"/>
-                <rect x="16" y="14" width="6" height="4" fill="#658732"/>
-                <rect x="9" y="6" width="10" height="4" fill="#769c3c"/>
-                <rect x="12" y="3" width="4" height="3" fill="#89b349"/>
-            </svg>
-
-            <!-- 4. Terminal Arcade / Computador Retro (Direita) -->
-            <svg class="absolute right-4 sm:right-12 bottom-4 sm:bottom-6 w-20 sm:w-24 h-20 sm:h-24 pointer-events-none z-10" viewBox="0 0 48 48" shape-rendering="crispEdges">
-                <rect x="6" y="44" width="36" height="3" fill="rgba(45,55,20,0.3)"/>
-                <!-- Mesa do PC -->
-                <rect x="4" y="26" width="40" height="4" fill="#4a5421"/>
-                <rect x="6" y="30" width="3" height="15" fill="#323815"/>
-                <rect x="39" y="30" width="3" height="15" fill="#323815"/>
-                <!-- Monitor CRT -->
-                <rect x="12" y="8" width="22" height="16" fill="#454d2b"/>
-                <rect x="14" y="10" width="18" height="11" fill="#1d2410"/>
-                <!-- Texto verde no CRT -->
-                <rect x="16" y="12" width="8" height="1" fill="#9ae63c"/>
-                <rect x="16" y="15" width="12" height="1" fill="#9ae63c"/>
-                <rect x="16" y="18" width="5" height="1" fill="#cc1242"/>
-                <!-- Base Monitor & Teclado -->
-                <rect x="18" y="24" width="10" height="2" fill="#33381f"/>
-                <rect x="10" y="25" width="16" height="1" fill="#d9e0be"/>
-            </svg>
-
-            <!-- BOTS AMBIENTAIS NA SALA (NPCs) -->
-            <div id="room-bots-layer" class="absolute inset-0 pointer-events-none"></div>
-
-            <!-- AVATAR DO UTILIZADOR (Move-se ao clicar na sala) -->
-            <div id="user-avatar-entity" class="absolute z-20 transition-none pointer-events-none" style="left: 50%; top: 72%; transform: translate(-50%, -85%);">
-                <!-- Balão de fala temporário -->
-                <div id="avatar-speech-bubble" class="room-bubble hidden font-vt">Olá!</div>
-                
-                <!-- Nickname flutuante -->
-                <div id="avatar-nametag" class="text-center text-xs sm:text-sm font-tiny text-[#1c210d] bg-[#dce69c]/85 px-1.5 rounded-sm border border-[#5f6e2c] mb-0.5 whitespace-nowrap shadow-sm">
-                    Guest_101
-                </div>
-
-                <!-- Sprite SVG Pixel Art do Avatar (Colorização Dinâmica) -->
-                <div id="avatar-sprite-wrapper" class="flex justify-center">
-                    <svg id="user-avatar-svg" class="w-10 h-12 sm:w-12 sm:h-14" viewBox="0 0 16 20" shape-rendering="crispEdges">
-                        <!-- Sombra -->
-                        <rect x="3" y="18" width="10" height="2" fill="rgba(35,43,14,0.35)"/>
-                        <!-- Cabelo / Chapéu -->
-                        <rect class="av-hair" x="4" y="1" width="8" height="3" fill="#2b1e16"/>
-                        <rect class="av-hair" x="3" y="2" width="10" height="2" fill="#2b1e16"/>
-                        <!-- Cabeça / Pele -->
-                        <rect class="av-skin" x="4" y="4" width="8" height="5" fill="#f2c29b"/>
-                        <!-- Olhos -->
-                        <rect x="5" y="5" width="2" height="2" fill="#14170c"/>
-                        <rect x="9" y="5" width="2" height="2" fill="#14170c"/>
-                        <!-- Camisola / Tronco -->
-                        <rect class="av-shirt" x="3" y="9" width="10" height="5" fill="#cc1242"/>
-                        <!-- Braços -->
-                        <rect class="av-skin" x="2" y="10" width="1" height="4" fill="#f2c29b"/>
-                        <rect class="av-skin" x="13" y="10" width="1" height="4" fill="#f2c29b"/>
-                        <!-- Calças -->
-                        <rect class="av-pants" x="4" y="14" width="3" height="4" fill="#293859"/>
-                        <rect class="av-pants" x="9" y="14" width="3" height="4" fill="#293859"/>
-                        <!-- Sapatos -->
-                        <rect x="3" y="18" width="4" height="1" fill="#181a14"/>
-                        <rect x="9" y="18" width="4" height="1" fill="#181a14"/>
-                    </svg>
-                </div>
-            </div>
-        </header>
 
         <!-- 2) BARRA DE TÓPICO VERMELHA (#cc1242) COM TEXTO ANIMADO -->
         <div class="marquee-container w-full h-7 sm:h-8 flex items-center shrink-0 z-20">
@@ -707,13 +649,13 @@
                 });
             }
 
-            function updateAvatarAppearance() {
-                avatarNametag.textContent = state.nickname;
-                document.querySelectorAll('#user-avatar-svg .av-hair').forEach(el => el.setAttribute('fill', state.colors.hair));
-                document.querySelectorAll('#user-avatar-svg .av-skin').forEach(el => el.setAttribute('fill', state.colors.skin));
-                document.querySelectorAll('#user-avatar-svg .av-shirt').forEach(el => el.setAttribute('fill', state.colors.shirt));
-                document.querySelectorAll('#user-avatar-svg .av-pants').forEach(el => el.setAttribute('fill', state.colors.pants));
-            }
+      function updateAvatarAppearance() {
+    document.querySelectorAll('#you-avatar .st2').forEach(el => el.style.fill = state.colors.hair);
+    document.querySelectorAll('#you-avatar .st7').forEach(el => el.style.fill = state.colors.skin);
+    document.querySelectorAll('#you-avatar .st9').forEach(el => el.style.fill = state.colors.shirt);
+    document.querySelectorAll('#you-avatar .st5').forEach(el => el.style.fill = state.colors.pants);
+}
+
 
             function showRoomBubble(text) {
                 avatarSpeechBubble.textContent = text;
