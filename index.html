@@ -237,6 +237,9 @@
         <!-- O teu YOU original (3 poses) -->
         
           <div id="avatar-speech-bubble" class="room-bubble hidden font-vt">Olá!</div>
+         <!-- O teu YOU original posicionado no chão da sala -->
+        
+          <div id="avatar-speech-bubble" class="room-bubble hidden font-vt">Olá!</div>
           <svg id="you-avatar" style="width: 65px; height: 80px; display: block;" viewBox="-4 0 26 32" shape-rendering="crispEdges">
             <style>
               #you-avatar .st0 { fill: #763737; }
@@ -295,7 +298,6 @@
             <rect class="st10" x="8" y="14" width="4" height="2"/>
           </svg>
         </div>
-      </div>
 
       <!-- Grelha LCD 3px por cima da sala -->
       <div style="position: absolute; inset: 0; pointer-events: none; z-index: 20; background-image: linear-gradient(to right, rgba(0,0,0,0.13) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.13) 1px, transparent 1px); background-size: 3px 3px;"></div>
@@ -575,15 +577,15 @@
             };
 
             // --- ELEMENTOS DOM ---
-const pixelRoom = document.getElementById('house-stage') || document.body;
-const avatarNametag = document.getElementById('avatar-nametag') || document.createElement('div');
-            const avatarSpriteWrapper = document.getElementById('avatar-sprite-wrapper');
-            const avatarNametag = document.getElementById('avatar-nametag');
+            const pixelRoom = document.getElementById('house-stage');
+            const userAvatarEntity = document.getElementById('user-avatar-entity');
+            const avatarSpriteWrapper = document.getElementById('you-avatar');
+            const avatarNametag = document.createElement('div');
             const avatarSpeechBubble = document.getElementById('avatar-speech-bubble');
-            const coordsBadge = document.getElementById('coords-badge');
+            const coordsBadge = document.createElement('span');
             const roomTitleBadge = document.getElementById('room-title-badge');
             const topicMarqueeText = document.getElementById('topic-marquee-text');
-            const roomBotsLayer = document.getElementById('room-bots-layer');
+            const roomBotsLayer = document.createElement('div');
             const radarUserDot = document.getElementById('radar-user-dot');
 
             const chatMessages = document.getElementById('chat-messages');
@@ -608,6 +610,75 @@ const avatarNametag = document.getElementById('avatar-nametag') || document.crea
             const colorPantsInput = document.getElementById('color-pants');
 
             let speechTimeout = null;
+
+            function getTimestamp() {
+                const now = new Date();
+                return now.toTimeString().slice(0, 5);
+            }
+
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            function renderRoomBots() {}
+
+            function updateAvatarAppearance() {
+                document.querySelectorAll('#you-avatar .st2').forEach(el => el.style.fill = state.colors.hair);
+                document.querySelectorAll('#you-avatar .st7').forEach(el => el.style.fill = state.colors.skin);
+                document.querySelectorAll('#you-avatar .st9').forEach(el => el.style.fill = state.colors.shirt);
+                document.querySelectorAll('#you-avatar .st5').forEach(el => el.style.fill = state.colors.pants);
+            }
+
+            function showRoomBubble(text) {
+                if (!avatarSpeechBubble) return;
+                avatarSpeechBubble.textContent = text;
+                avatarSpeechBubble.classList.remove('hidden');
+                clearTimeout(speechTimeout);
+                speechTimeout = setTimeout(() => {
+                    avatarSpeechBubble.classList.add('hidden');
+                }, 4200);
+            }
+
+            // Clique na casa para caminhar horizontalmente no chão
+            if (pixelRoom) {
+                pixelRoom.addEventListener('click', (e) => {
+                    const rect = pixelRoom.getBoundingClientRect();
+                    const clickX = e.clientX - rect.left;
+                    const pctX = Math.max(8, Math.min(92, (clickX / rect.width) * 100));
+
+                    state.targetPos = { x: pctX, y: 72 };
+                    state.isWalking = true;
+                    if (avatarSpriteWrapper) avatarSpriteWrapper.classList.add('walking-bob');
+                });
+            }
+
+            function roomMovementLoop() {
+                if (state.isWalking && userAvatarEntity) {
+                    const dx = state.targetPos.x - state.avatarPos.x;
+
+                    if (Math.abs(dx) < 0.6) {
+                        state.avatarPos.x = state.targetPos.x;
+                        state.isWalking = false;
+                        if (avatarSpriteWrapper) avatarSpriteWrapper.classList.remove('walking-bob');
+                    } else {
+                        const speed = dx > 0 ? 0.65 : -0.65;
+                        state.avatarPos.x += speed;
+
+                        if (avatarSpriteWrapper) {
+                            avatarSpriteWrapper.style.transform = dx < 0 ? 'scaleX(-1)' : 'scaleX(1)';
+                        }
+                    }
+
+                    userAvatarEntity.style.left = state.avatarPos.x.toFixed(2) + '%';
+
+                    if (radarUserDot) {
+                        radarUserDot.style.left = state.avatarPos.x + '%';
+                    }
+                }
+                requestAnimationFrame(roomMovementLoop);
+            }
 
             // --- FUNÇÕES DE UTILIDADE & TEMPO ---
             function getTimestamp() {
