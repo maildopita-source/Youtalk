@@ -575,8 +575,8 @@
             };
 
             // --- ELEMENTOS DOM ---
-            const pixelRoom = document.getElementById('pixel-room');
-            const userAvatarEntity = document.getElementById('user-avatar-entity');
+const pixelRoom = document.getElementById('house-stage') || document.body;
+const avatarNametag = document.getElementById('avatar-nametag') || document.createElement('div');
             const avatarSpriteWrapper = document.getElementById('avatar-sprite-wrapper');
             const avatarNametag = document.getElementById('avatar-nametag');
             const avatarSpeechBubble = document.getElementById('avatar-speech-bubble');
@@ -709,10 +709,11 @@
                         state.avatarPos.y += (dy / dist) * speed;
 
                         // Virar sprite conforme direção horizontal
-                        const svg = document.getElementById('user-avatar-svg');
-                        if (dx < -0.1) svg.style.transform = 'scaleX(-1)';
-                        else if (dx > 0.1) svg.style.transform = 'scaleX(1)';
-                    }
+           const svg = document.getElementById('you-avatar');
+if (svg) {
+    if (dx < -0.1) svg.style.transform = 'scaleX(-1)';
+    else if (dx > 0.1) svg.style.transform = 'scaleX(1)';
+}
 
                     userAvatarEntity.style.left = state.avatarPos.x.toFixed(2) + '%';
                     userAvatarEntity.style.top = state.avatarPos.y.toFixed(2) + '%';
